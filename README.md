@@ -82,7 +82,6 @@ Os objetivos do projeto, como peça de portfólio, são demonstrar:
 | ![Equipe](docs/screenshots/14-equipe.png)<br/>**Equipe e acessos** | ![Chat](docs/screenshots/15-chat-equipe.png)<br/>**Chat da equipe com @menções** |
 | ![Notificações](docs/screenshots/16-notificacoes.png)<br/>**Notificações** | ![Rolagem](docs/screenshots/17-rolagem-colunas.png)<br/>**Setas e névoa nas colunas** |
 | ![Barra lateral](docs/screenshots/18-sidebar.png)<br/>**Barra lateral com pastas e área segura** | ![Electron](docs/screenshots/19-desktop-electron.png)<br/>**Aplicativo desktop (Electron)** |
-| ![Swagger](docs/screenshots/12-swagger.png)<br/>**Swagger / OpenAPI** | |
 
 <!-- Dica: para um GIF de demonstração (arrastar um cartão, abrir a paleta, iniciar o foco), salve em docs/screenshots/demo.gif e adicione: ![Demonstração](docs/screenshots/demo.gif) -->
 
