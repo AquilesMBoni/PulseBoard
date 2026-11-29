@@ -1,0 +1,11 @@
+# O banco é um arquivo SQLite: um volume ReadWriteOnce basta, e por isso a API
+# roda com UMA réplica só (ver a estratégia Recreate no Deployment).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pulseboard-data
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 2Gi

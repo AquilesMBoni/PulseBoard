@@ -1,0 +1,5 @@
+# Uma réplica basta no desktop, e sem Ingress o acesso é por port-forward:
+#   kubectl -n pulseboard port-forward svc/pulseboard-frontend 3000:80
+- op: replace
+  path: /spec/replicas
+  value: 1

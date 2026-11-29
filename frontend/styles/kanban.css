@@ -1,0 +1,141 @@
+/* PulseBoard v4 — Quadro Kanban: colunas (trilhos neumórficos afundados) e cartões (argila em relevo). */
+
+/* ===== Quadro e colunas ===== */
+.board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 316px;
+  gap: 20px;
+  align-items: start;
+  padding: 16px 24px 120px; /* folga embaixo para o dock do timer e o botão do assistente */
+  overflow-x: auto;
+  scroll-padding-inline: 24px;
+}
+
+.col {
+  --tray: var(--canvas-deep);
+  padding: 12px 10px 14px;
+  border-radius: var(--r-col);
+  background: var(--tray);
+  box-shadow: var(--neu-inset);
+  transition: box-shadow var(--dur-ui) var(--ease), background-color var(--dur-ui) var(--ease);
+}
+.col[data-category="TODO"] { --tray: var(--tray-todo); }
+.col[data-category="DOING"] { --tray: var(--tray-doing); }
+.col[data-category="DONE"] { --tray: var(--tray-done); }
+.col-drop-active { box-shadow: var(--neu-inset), 0 0 0 3px var(--accent-solid); }
+.col-new { padding: 12px; background: transparent; box-shadow: none; border: 2px dashed var(--control-border); }
+.col-new button { width: 100%; min-height: 48px; }
+
+.col-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 40px; margin: 0 4px 12px; }
+.pulse-col__title {
+  margin: 0; min-width: 0;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font: 800 15px/20px var(--font-display);
+}
+.pulse-col__dot {
+  flex: none; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--accent-grad);
+  box-shadow: inset -2px -2px 4px rgb(0 0 0 / 0.2), inset 2px 2px 3px rgb(255 255 255 / 0.5), 1px 2px 4px rgb(0 0 0 / 0.15);
+}
+.col[data-category="TODO"] .pulse-col__dot { background: linear-gradient(145deg, #7FB6FF, #3F7FE0); }
+.col[data-category="DOING"] .pulse-col__dot { background: linear-gradient(145deg, #A99BFF, #6A57E6); }
+.col[data-category="DONE"] .pulse-col__dot { background: linear-gradient(145deg, #7EE0B5, #2FA779); }
+
+.pulse-wip {
+  display: inline-flex; align-items: center;
+  padding: 1px 10px; border-radius: var(--r-pill);
+  font: 700 12px/18px var(--font-sans); color: var(--ink-muted);
+  background: var(--clay); box-shadow: var(--clay-shadow-sm);
+}
+.pulse-wip--at   { background: var(--warning-bg); color: var(--warning-fg); }
+.pulse-wip--over { background: var(--warning-bg); color: var(--warning-fg); outline: 2px solid currentColor; outline-offset: -2px; }
+
+.col-controls { display: flex; gap: 2px; flex: none; }
+.col-controls button { min-width: 28px; min-height: 28px; padding: 0 4px; background: transparent; box-shadow: none; color: var(--ink-muted); font-weight: 500; }
+.col-controls button:hover:not(:disabled) { color: var(--ink); background: color-mix(in srgb, var(--clay) 70%, transparent); box-shadow: var(--clay-shadow-sm); }
+
+/* ===== Cartão (argila) ===== */
+.pulse-card {
+  display: grid; gap: 10px;
+  margin-bottom: 14px; padding: 14px 14px 10px;
+  border-radius: var(--r-card);
+  background: var(--clay);
+  box-shadow: var(--clay-shadow);
+  transition: box-shadow var(--dur-ui) var(--ease), transform var(--dur-ui) var(--ease-bounce);
+}
+.pulse-card:hover { box-shadow: var(--clay-shadow-hover); transform: translateY(-2px); }
+.pulse-card:focus-within { box-shadow: var(--clay-shadow-hover); }
+.pulse-card--dragging { opacity: 0.5; box-shadow: var(--neu-inset); transform: none; }
+.card-overlay.pulse-card, .card-overlay {
+  padding: 14px; border-radius: var(--r-card);
+  background: var(--clay-strong); box-shadow: var(--shadow-drag);
+  font-weight: 600; transform: rotate(-2deg);
+}
+
+.pulse-card__top { display: flex; align-items: center; gap: 8px; }
+.pulse-card__top .drag-handle { margin-left: auto; min-width: 28px; min-height: 28px; background: transparent; box-shadow: none; color: var(--ink-muted); }
+.pulse-card__top .drag-handle:hover { background: var(--canvas); box-shadow: var(--neu-raised-sm); }
+.pulse-card__id { font: 600 11px/16px var(--font-mono); color: var(--ink-muted); }
+
+.pulse-card__title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  width: 100%; min-width: 0; min-height: 0; margin: 0; padding: 0;
+  text-align: left; white-space: normal;
+  background: transparent; border: 0; border-radius: var(--r-xs); box-shadow: none;
+  font: 700 14.5px/20px var(--font-sans); letter-spacing: -0.01em; color: var(--ink);
+  cursor: pointer;
+}
+.pulse-card__title:hover:not(:disabled) { color: var(--accent-text); }
+.pulse-card__title:active:not(:disabled) { box-shadow: none; transform: none; }
+
+/* Prioridade: ícone + texto (nunca só cor), em pílula de argila */
+.pulse-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px; border-radius: var(--r-pill);
+  font: 700 11px/16px var(--font-sans);
+  box-shadow: inset -2px -2px 4px rgb(0 0 0 / 0.06), inset 2px 2px 3px rgb(255 255 255 / 0.55);
+}
+.pulse-badge--urgent { background: var(--prio-urgent-bg); color: var(--prio-urgent-fg); }
+.pulse-badge--high   { background: var(--prio-high-bg);   color: var(--prio-high-fg); }
+.pulse-badge--medium { background: var(--prio-medium-bg); color: var(--prio-medium-fg); }
+.pulse-badge--low    { background: var(--prio-low-bg);    color: var(--prio-low-fg); }
+
+/* Etiquetas (10 famílias; os tokens antigos emerald e sky viram green e cyan) */
+.pulse-card__labels { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pulse-label, .label-chip {
+  display: inline-flex; align-items: center; min-height: 0;
+  padding: 2px 10px; border: 1px solid transparent; border-radius: var(--r-pill);
+  font: 600 11px/16px var(--font-sans);
+}
+.pulse-label__overflow { padding: 0 4px; font: 600 11px/16px var(--font-sans); color: var(--ink-muted); }
+.pulse-label--slate,  .label-slate  { background: var(--label-slate-bg);  color: var(--label-slate-fg);  border-color: var(--label-slate-border); }
+.pulse-label--blue,   .label-blue   { background: var(--label-blue-bg);   color: var(--label-blue-fg);   border-color: var(--label-blue-border); }
+.pulse-label--indigo, .label-indigo { background: var(--label-indigo-bg); color: var(--label-indigo-fg); border-color: var(--label-indigo-border); }
+.pulse-label--violet, .label-violet { background: var(--label-violet-bg); color: var(--label-violet-fg); border-color: var(--label-violet-border); }
+.pulse-label--cyan,   .label-cyan,   .label-sky     { background: var(--label-cyan-bg);   color: var(--label-cyan-fg);   border-color: var(--label-cyan-border); }
+.pulse-label--teal,   .label-teal   { background: var(--label-teal-bg);   color: var(--label-teal-fg);   border-color: var(--label-teal-border); }
+.pulse-label--green,  .label-green,  .label-emerald { background: var(--label-green-bg);  color: var(--label-green-fg);  border-color: var(--label-green-border); }
+.pulse-label--amber,  .label-amber  { background: var(--label-amber-bg);  color: var(--label-amber-fg);  border-color: var(--label-amber-border); }
+.pulse-label--orange, .label-orange { background: var(--label-orange-bg); color: var(--label-orange-fg); border-color: var(--label-orange-border); }
+.pulse-label--rose,   .label-rose   { background: var(--label-rose-bg);   color: var(--label-rose-fg);   border-color: var(--label-rose-border); }
+
+/* Rodapé: prazo + progresso das subtarefas */
+.pulse-card__footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pulse-card__due { padding: 2px 9px; border-radius: var(--r-pill); font: 600 12px/16px var(--font-sans); color: var(--ink-muted); background: var(--canvas); box-shadow: var(--neu-inset-sm); }
+.pulse-card__due--today   { background: var(--info-bg);  color: var(--info-fg); box-shadow: none; }
+.pulse-card__due--overdue { background: var(--error-bg); color: var(--error-fg); box-shadow: none; font-weight: 700; }
+.pulse-card__subtasks { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font: 600 12px/16px var(--font-mono); color: var(--ink-muted); }
+.pulse-card__progress { --progress: 0%; width: 44px; height: 8px; border-radius: var(--r-pill); background: var(--canvas); box-shadow: var(--neu-inset-sm); overflow: hidden; }
+.pulse-card__progress > span { display: block; height: 100%; width: var(--progress, 0%); border-radius: var(--r-pill); background: var(--accent-grad); transition: width var(--dur-ui) var(--ease); }
+
+/* Alternativas ao arrasto (WCAG 2.5.7): sempre visíveis, nunca só no hover */
+.pulse-card__actions { display: flex; align-items: center; gap: 4px; padding-top: 10px; border-top: 1px dashed var(--line-strong); }
+.pulse-card__actions button { min-width: 28px; min-height: 28px; padding: 0 4px; background: transparent; box-shadow: none; color: var(--ink-muted); font-weight: 500; }
+.pulse-card__actions button:hover:not(:disabled) { color: var(--ink); background: var(--canvas); box-shadow: var(--neu-raised-sm); }
+.pulse-card__actions select { flex: 1; min-width: 0; min-height: 30px; padding: 0 8px; font-size: 12px; border-radius: var(--r-pill); }
+
+/* Adicionar cartão: campo afundado + botão redondo de argila */
+.pulse-addcard { display: flex; gap: 8px; margin-top: 4px; }
+.pulse-addcard input { flex: 1; min-width: 0; border-radius: var(--r-pill); padding: 0 14px; }
+.pulse-addcard button { flex: none; width: 38px; min-width: 38px; height: 38px; padding: 0; border-radius: 50%; display: grid; place-items: center; font-size: 20px; line-height: 1; }

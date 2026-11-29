@@ -1,0 +1,19 @@
+# O Ingress manda tudo para o front-end: o próprio Next faz o proxy de /api para a API,
+# então o navegador fala com uma origem só (sem CORS e com o cookie httpOnly funcionando).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pulseboard
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "4m"
+spec:
+  rules:
+    - host: pulseboard.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: pulseboard-frontend
+                port: { number: 80 }

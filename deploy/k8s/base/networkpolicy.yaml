@@ -1,0 +1,15 @@
+# A API só aceita conexão do front-end (ninguém no cluster fala direto com ela).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: pulseboard-backend
+spec:
+  podSelector:
+    matchLabels: { app.kubernetes.io/component: backend }
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app.kubernetes.io/component: frontend }
+      ports:
+        - { protocol: TCP, port: 8080 }

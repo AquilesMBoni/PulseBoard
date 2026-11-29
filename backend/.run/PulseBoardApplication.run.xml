@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="PulseBoardApplication" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.pulseboard.PulseBoardApplication" />
+    <module name="pulseboard-api" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <envs>
+      <env name="JWT_SECRET" value="troque-por-uma-chave-aleatoria-com-32-ou-mais-caracteres" />
+    </envs>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

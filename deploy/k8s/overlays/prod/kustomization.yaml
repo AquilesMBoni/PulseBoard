@@ -1,0 +1,21 @@
+# Produção:
+#   1) crie o Secret pulseboard-secrets (veja deploy/k8s/base/secret.example.yaml)
+#   2) kubectl apply -k deploy/k8s/overlays/prod
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: pulseboard
+resources:
+  - ../../base
+patches:
+  - path: patch-frontend.yaml
+    target: { kind: Deployment, name: pulseboard-frontend }
+  - path: patch-ingress.yaml
+    target: { kind: Ingress, name: pulseboard }
+configMapGenerator:
+  - name: pulseboard-config
+    behavior: merge
+    literals:
+      - SECURE_COOKIE=true     # exige HTTPS no Ingress
+      - DEMO_ENABLED=false     # sem conta de demonstração em produção
+generatorOptions:
+  disableNameSuffixHash: true

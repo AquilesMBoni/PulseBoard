@@ -1,0 +1,17 @@
+# O contexto das duas imagens é a raiz do repositório (ver deploy/docker/*.Dockerfile)
+**/node_modules
+**/.next
+**/target
+**/test-results
+**/playwright-report
+**/tsconfig.tsbuildinfo
+data/
+desktop/dist
+desktop/node_modules
+docs/
+.git
+.github
+*.zip
+*.log
+.env
+.env.*

@@ -1,0 +1,37 @@
+{
+  "name": "pulseboard-desktop",
+  "version": "4.2.0",
+  "private": true,
+  "description": "PulseBoard para desktop (Electron): o mesmo app, em janela própria, com o servidor embutido.",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:remote": "electron . --url=http://localhost:3000",
+    "dist": "electron-builder",
+    "dist:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "dev.pulseboard.desktop",
+    "productName": "PulseBoard",
+    "copyright": "Copyright (c) 2026 PulseBoard",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "package.json"],
+    "extraResources": [
+      { "from": "../frontend/.next/standalone", "to": "server" },
+      { "from": "../frontend/.next/static", "to": "server/.next/static" }
+    ],
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Office",
+      "synopsis": "Kanban acessível para equipes"
+    },
+    "win": { "target": ["nsis"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "mac": { "target": ["dmg"], "category": "public.app-category.productivity" }
+  }
+}

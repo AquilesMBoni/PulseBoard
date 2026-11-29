@@ -1,0 +1,19 @@
+# Ambiente de desenvolvimento (kind, minikube, k3d):
+#   kubectl apply -k deploy/k8s/overlays/dev
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: pulseboard
+resources:
+  - ../../base
+  - ../../base/secret.example.yaml   # só aqui: em produção o Secret vem de fora
+patches:
+  - path: patch-dev.yaml
+    target: { kind: Deployment, name: pulseboard-frontend }
+configMapGenerator:
+  - name: pulseboard-config
+    behavior: merge
+    literals:
+      - DEMO_ENABLED=true
+      - SECURE_COOKIE=false
+generatorOptions:
+  disableNameSuffixHash: true

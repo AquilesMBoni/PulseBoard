@@ -1,0 +1,27 @@
+# Dependências e builds
+frontend/node_modules/
+frontend/.next/
+frontend/test-results/
+frontend/playwright-report/
+frontend/tsconfig.tsbuildinfo
+backend/target/
+
+# Banco local (contém dados de usuários e hashes)
+data/
+backend/data/*.db*
+!backend/data/.gitkeep
+
+# IDE e sistema
+.idea/workspace.xml
+.idea/shelf/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Segredos
+.env
+.env.*
+
+# App de desktop (Electron)
+desktop/node_modules/
+desktop/dist/

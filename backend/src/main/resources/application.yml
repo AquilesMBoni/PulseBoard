@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    # DB_PATH deixa o arquivo SQLite fora da imagem (volume do Docker/K8s)
+    url: jdbc:sqlite:${DB_PATH:./data/pulseboard.db}?foreign_keys=on&journal_mode=WAL&busy_timeout=5000&transaction_mode=IMMEDIATE
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.community.dialect.SQLiteDialect
+  flyway:
+    enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:troque-esta-chave-em-producao-com-32+-bytes!!}
+    ttl-minutes: 15
+    refresh-ttl-days: 7
+  security:
+    # Segredo mestre dos HMACs (tokens de sessão e assinatura de backups). Em produção, defina HASH_SECRET (32+ caracteres).
+    hash-secret: ${HASH_SECRET:${app.jwt.secret}}
+    # true em produção (HTTPS): o cookie de refresh passa a ter o atributo Secure
+    secure-cookie: ${SECURE_COOKIE:false}
+  assistant:
+    # O chatbot funciona sem IA externa (motor local no navegador). Para respostas com LLM,
+    # defina ANTHROPIC_API_KEY; o quadro enviado é só um resumo (títulos, colunas, prazos).
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: ${ASSISTANT_MODEL:claude-haiku-5-5}
+    max-tokens: 700
+  demo:
+    enabled: ${DEMO_ENABLED:true}
+  trash:
+    retention-days: 30   # a limpeza automática roda diariamente às 03:30

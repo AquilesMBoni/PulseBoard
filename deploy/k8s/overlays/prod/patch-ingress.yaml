@@ -1,0 +1,11 @@
+- op: replace
+  path: /spec/rules/0/host
+  value: pulseboard.exemplo.com.br
+- op: add
+  path: /metadata/annotations/cert-manager.io~1cluster-issuer
+  value: letsencrypt-prod
+- op: add
+  path: /spec/tls
+  value:
+    - hosts: ["pulseboard.exemplo.com.br"]
+      secretName: pulseboard-tls

@@ -1,0 +1,43 @@
+# PulseBoard em um comando, para desenvolvimento e demonstração:
+#   cd deploy/compose && cp .env.example .env && docker compose up --build
+# Depois abra http://localhost:3000 (API e Swagger em http://localhost:8080/swagger-ui.html).
+name: pulseboard
+
+services:
+  backend:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/backend.Dockerfile
+    image: pulseboard-backend:${TAG:-4.2}
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env (32+ caracteres)}
+      HASH_SECRET: ${HASH_SECRET:?defina HASH_SECRET no .env (32+ caracteres, diferente do JWT)}
+      SECURE_COOKIE: ${SECURE_COOKIE:-false}
+      DEMO_ENABLED: ${DEMO_ENABLED:-true}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TZ: America/Sao_Paulo
+    volumes:
+      - pulseboard-data:/data
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+
+  frontend:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/frontend.Dockerfile
+      args:
+        # Entra no build: o proxy /api do Next é resolvido na compilação.
+        API_URL: http://backend:8080
+    image: pulseboard-frontend:${TAG:-4.2}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  pulseboard-data:

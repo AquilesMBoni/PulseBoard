@@ -1,0 +1,31 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: pulseboard
+commonLabels:
+  app.kubernetes.io/name: pulseboard
+  app.kubernetes.io/part-of: pulseboard
+resources:
+  - namespace.yaml
+  - backend-pvc.yaml
+  - backend.yaml
+  - frontend.yaml
+  - ingress.yaml
+  - networkpolicy.yaml
+  # secret.example.yaml fica de fora de propósito: crie o Secret de verdade antes de aplicar.
+# Gerado (e não um resource solto) para que os overlays possam usar behavior: merge.
+configMapGenerator:
+  - name: pulseboard-config
+    literals:
+      - TZ=America/Sao_Paulo
+      - DB_PATH=/data/pulseboard.db        # arquivo SQLite no volume
+      - SECURE_COOKIE=false                # o overlay de produção liga (exige HTTPS)
+      - DEMO_ENABLED=true                  # o overlay de produção desliga
+      - JAVA_OPTS=-XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError
+generatorOptions:
+  disableNameSuffixHash: true
+
+images:
+  - name: pulseboard-backend
+    newTag: "4.2"
+  - name: pulseboard-frontend
+    newTag: "4.2"
